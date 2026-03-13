@@ -13,9 +13,7 @@ export class MessengerService {
     @InjectModel(Group.name) private groupModel: Model<Group>,
   ) {}
   
-  /* =====================================================
-     MAIN INDEX (LOAD CHAT LIST + MESSAGES)
-  ===================================================== */
+    // MAIN INDEX (LOAD CHAT LIST + MESSAGES)
 
   async index({
     userId,
@@ -27,10 +25,8 @@ export class MessengerService {
     isGroup?: boolean;
   }) {
     const userObjectId = new Types.ObjectId(userId);
-    /* =====================================================
-       PRIVATE CHAT LIST
-    ===================================================== */
-
+    
+    //PRIVATE CHAT LIST
     const conversations = await this.messageModel.aggregate([
       {
         $match: {
@@ -107,9 +103,8 @@ export class MessengerService {
       lastTime: c.lastTime,
     }));
 
-    /* =====================================================
-       GROUP CHAT LIST
-    ===================================================== */
+  
+    //GROUP CHAT LIST
 
     const groups = await this.groupModel.find({
       members: userObjectId,
@@ -138,9 +133,9 @@ export class MessengerService {
         new Date(a.lastTime).getTime(),
     );
 
-    /* =====================================================
-       LOAD MESSAGES IF SELECTED
-    ===================================================== */
+     
+      //LOAD MESSAGES IF SELECTED
+     
 
     let messages: any[] = [];
     let selectedChat: any = null;
@@ -230,9 +225,9 @@ export class MessengerService {
     };
   }
 
-  /* =====================================================
-     UNREAD COUNT
-  ===================================================== */
+   
+  //UNREAD COUNT
+  
 
   async getUnreadCount(userId: string) {
     const userObjectId = new Types.ObjectId(userId);
@@ -255,9 +250,9 @@ export class MessengerService {
     };
   }
 
-  /* =====================================================
-     DELETE PRIVATE CHAT
-  ===================================================== */
+  
+    //DELETE PRIVATE CHAT
+   
 
   async deleteUser(myId: string, otherId: string) {
     const myObjectId = new Types.ObjectId(myId);
@@ -298,9 +293,8 @@ export class MessengerService {
       return group;
     }
 
-  /* =====================================================
-     DELETE GROUP CHAT
-  ===================================================== */
+  //DELETE GROUP CHAT
+
 
   async deleteGroup(myId: string, groupId: string) {
     const myObjectId = new Types.ObjectId(myId);

@@ -47,14 +47,14 @@ export class MessengerGateway
 
       socket.join(decoded.id.toString());
 
-      console.log('🟢 Connected:', decoded.id);
+      console.log('Connected:', decoded.id);
     } catch (err) {
       socket.disconnect();
     }
   }
 
   handleDisconnect(socket: Socket) {
-    console.log('🔴 Disconnected:', socket.data.userId);
+    console.log('Disconnected:', socket.data.userId);
   }
 
   /* ================= 1–1 MESSAGE ================= */
@@ -96,7 +96,7 @@ export class MessengerGateway
     });
   }
 
-  /* ================= GROUP MESSAGE ================= */
+  //GROUP MESSAGE
 
   @SubscribeMessage('gui_tin_nhan_group')
   async handleGroupMessage(
@@ -151,7 +151,7 @@ export class MessengerGateway
     });
   }
 
-  /* ================= JOIN GROUP ================= */
+  //JOIN GROUP
 
   @SubscribeMessage('join_group')
   async joinGroup(
@@ -165,7 +165,7 @@ export class MessengerGateway
     });
   }
 
-  /* ================= LOAD HISTORY 1–1 ================= */
+  //LOAD HISTORY 1–1  
 
   @SubscribeMessage('load_history')
   async loadHistory(
@@ -212,7 +212,7 @@ export class MessengerGateway
     );
   }
 
-  /* ================= LOAD HISTORY GROUP ================= */
+  // LOAD HISTORY GROUP  
 
   @SubscribeMessage('load_history_group')
   async loadHistoryGroup(
